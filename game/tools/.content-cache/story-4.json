@@ -1,0 +1,24 @@
+{
+ "intro": "Welcome to the City Keys. Mind the gaps between the roads, or you might trip over a semicolon.",
+ "lit": [
+  "The street lamps flicker to life with a soft click.",
+  "The great iron gates swing open with a golden glow.",
+  "Bright blue question marks hover over the town square.",
+  "Colorful stalls at the night market begin to shimmer.",
+  "Floating speech bubbles illuminate the alleyways.",
+  "Long ribbons of light connect the neighboring districts.",
+  "Giant envelopes of light drift across the skyline.",
+  "The entire city glows with a steady, warm radiance."
+ ],
+ "bossIntro": "Too much noise. I was having a perfectly good nap.",
+ "taunts": [
+  "Is that all the punctuation you have?",
+  "Your sentences are far too bouncy.",
+  "Stop making so much light.",
+  "I can barely hear myself grumble.",
+  "You missed a capital letter back there.",
+  "Still typing, are we?"
+ ],
+ "bossDefeat": "Fine, it is actually quite bright and cozy here.",
+ "outro": "The Hush is much nicer when he is not grumpy. Let us see what is over the next key."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "typestrike",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "content": "node tools/generate-content.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible-mono": "^6.0.0",
+    "@litert-lm/core": "^0.21.0",
+    "idb": "^8.0.4",
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "fake-indexeddb": "^6.2.9",
+    "most-common-words-by-language": "^3.0.14",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

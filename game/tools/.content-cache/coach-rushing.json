@@ -1,0 +1,12 @@
+[
+ "You are moving fast, but {accuracy}% accuracy means some lanterns stayed dark. Slow down a tick.",
+ "Speed is up, but accuracy hit {accuracy}%. Let us aim for more lights and fewer misses.",
+ "You are sprinting through the keys. At {accuracy}%, we are missing a few cities.",
+ "Fast fingers, but {accuracy}% accuracy. Try to tap each key with a bit more care.",
+ "The lanterns are flickering at {accuracy}%. Ease off the pace to steady the light.",
+ "You have the speed, but {accuracy}% accuracy is a bit shaky. Let us balance it out.",
+ "We are gliding now, but {accuracy}% accuracy means we skipped a few stops.",
+ "Speed is great, but {accuracy}% accuracy leaves some roads dim. Slow down slightly.",
+ "At {accuracy}%, the typing is a bit frantic. A steadier pace would light more way.",
+ "You are racing the clock, but {accuracy}% accuracy is a slight dip. Ease up a bit."
+]

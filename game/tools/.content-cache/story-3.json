@@ -1,0 +1,25 @@
+{
+ "intro": "Welcome to the Rivers, where letters flow like ink. Keep your toes dry and your fingers fast.",
+ "lit": [
+  "A bridge of gold spans the thrumming TH river.",
+  "The ER and RE reeds glow like neon straws.",
+  "Silver fish leap and spark in the IN and ING currents.",
+  "The AN and AND banks shimmer with white sand.",
+  "Giant ON and TION bubbles drift toward the sky.",
+  "Sharp ES, EST, and ST crystals light the riverbed.",
+  "The OU and OUR waterfalls pour liquid starlight.",
+  "Double drop pebbles ripple with bright circles.",
+  "The deep Undertow vortex turns a soft amber."
+ ],
+ "bossIntro": "Who is making all this noise in my quiet puddle?",
+ "taunts": [
+  "You type like a sleepy snail.",
+  "Is that a typo or a dance move?",
+  "My dimness is more stylish than your glow.",
+  "You missed a spot!",
+  "Stop splashing the letters.",
+  "Almost there, but not quite."
+ ],
+ "bossDefeat": "Fine, your lights are actually quite cozy.",
+ "outro": "The river is calm and the Undertow is now our guide. Onward to the next key!"
+}

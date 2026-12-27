@@ -1,0 +1,12 @@
+[
+ "Your accuracy is {accuracy}%. The lanterns are steady, so feel free to tap a bit faster.",
+ "At {accuracy}% accuracy, the roads are clear. Try increasing your pace.",
+ "The lights are holding at {accuracy}%. You have room to push the speed.",
+ "Accuracy is {accuracy}%. You are hitting the keys well enough to hurry up.",
+ "A solid {accuracy}% accuracy. Let us see if you can light these cities faster.",
+ "You are at {accuracy}%. Since you are not missing many, try a quicker tempo.",
+ "Accuracy is {accuracy}%. The lanterns are bright, so you can afford to rush a little.",
+ "With {accuracy}% accuracy, the path is stable. Go ahead and speed up.",
+ "You hit {accuracy}% of the keys. Try to move your fingers faster this time.",
+ "At {accuracy}% accuracy, you have a good grip on the map. Push your speed."
+]

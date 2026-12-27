@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Clicky",
+  "blurb": "Sounds like a typewriter when it sneezes.",
+  "body": "moth",
+  "hue": 0
+ },
+ {
+  "name": "Glimmergut",
+  "blurb": "Only eats low wattage lightbulbs.",
+  "body": "fish",
+  "hue": 12
+ },
+ {
+  "name": "Hootpuff",
+  "blurb": "Forgets where it parked its nest.",
+  "body": "owl",
+  "hue": 24
+ },
+ {
+  "name": "Slyglow",
+  "blurb": "Steals shadows to use as blankets.",
+  "body": "fox",
+  "hue": 36
+ },
+ {
+  "name": "Sludgelamp",
+  "blurb": "Leaves a trail of neon glitter.",
+  "body": "snail",
+  "hue": 48
+ },
+ {
+  "name": "Beampod",
+  "blurb": "Sings in frequencies only keys hear.",
+  "body": "whale",
+  "hue": 60
+ },
+ {
+  "name": "Dustwing",
+  "blurb": "Attracted to old libraries and lint.",
+  "body": "moth",
+  "hue": 72
+ },
+ {
+  "name": "Finflare",
+  "blurb": "Tries to swim through the air.",
+  "body": "fish",
+  "hue": 84
+ },
+ {
+  "name": "Nightblink",
+  "blurb": "Blinks in Morse code by accident.",
+  "body": "owl",
+  "hue": 96
+ },
+ {
+  "name": "Tiptoe",
+  "blurb": "Walks on its light to avoid noise.",
+  "body": "fox",
+  "hue": 108
+ },
+ {
+  "name": "Shellshimmer",
+  "blurb": "Carries a disco ball on its back.",
+  "body": "snail",
+  "hue": 120
+ },
+ {
+  "name": "Tideglow",
+  "blurb": "Breathes bubbles of warm yellow light.",
+  "body": "whale",
+  "hue": 132
+ },
+ {
+  "name": "Flutterfuse",
+  "blurb": "Panic glows when it sees a candle.",
+  "body": "moth",
+  "hue": 144
+ },
+ {
+  "name": "Gillsnap",
+  "blurb": "Actually just a very bright shrimp.",
+  "body": "fish",
+  "hue": 156
+ },
+ {
+  "name": "Wispowl",
+  "blurb": "Reads manuals for fun.",
+  "body": "owl",
+  "hue": 168
+ },
+ {
+  "name": "Embertail",
+  "blurb": "Accidentally toasts its own paws.",
+  "body": "fox",
+  "hue": 180
+ },
+ {
+  "name": "Slowbeam",
+  "blurb": "Takes three days to say hello.",
+  "body": "snail",
+  "hue": 192
+ },
+ {
+  "name": "Cloudfloat",
+  "blurb": "Mistakes clouds for giant marshmallows.",
+  "body": "whale",
+  "hue": 204
+ },
+ {
+  "name": "Velvetwing",
+  "blurb": "Wears a tiny scarf made of static.",
+  "body": "moth",
+  "hue": 216
+ },
+ {
+  "name": "Neonfin",
+  "blurb": "Lights up whenever it hears a joke.",
+  "body": "fish",
+  "hue": 228
+ },
+ {
+  "name": "Screechlight",
+  "blurb": "Wakes up the entire Space bar city.",
+  "body": "owl",
+  "hue": 240
+ },
+ {
+  "name": "Rustfur",
+  "blurb": "Looks like an old copper penny.",
+  "body": "fox",
+  "hue": 252
+ },
+ {
+  "name": "Gloosnail",
+  "blurb": "Glues things together with light.",
+  "body": "snail",
+  "hue": 264
+ },
+ {
+  "name": "Deepglow",
+  "blurb": "Lives in the gap between the keys.",
+  "body": "whale",
+  "hue": 276
+ },
+ {
+  "name": "Silksnap",
+  "blurb": "Very proud of its antenna.",
+  "body": "moth",
+  "hue": 288
+ },
+ {
+  "name": "Prismscale",
+  "blurb": "Splits light into seven colors.",
+  "body": "fish",
+  "hue": 300
+ },
+ {
+  "name": "Moonbeak",
+  "blurb": "Only speaks in riddles about dust.",
+  "body": "owl",
+  "hue": 312
+ },
+ {
+  "name": "Quickflash",
+  "blurb": "Runs faster than its own shadow.",
+  "body": "fox",
+  "hue": 324
+ },
+ {
+  "name": "Spiralite",
+  "blurb": "Gets dizzy just by existing.",
+  "body": "snail",
+  "hue": 336
+ },
+ {
+  "name": "Starbelly",
+  "blurb": "Dreams of becoming a real star.",
+  "body": "whale",
+  "hue": 348
+ }
+]

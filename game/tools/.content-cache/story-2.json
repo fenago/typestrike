@@ -1,0 +1,25 @@
+{
+ "intro": "Welcome to the Roads. It is like the first place, but with more walking and fewer shortcuts.",
+ "lit": [
+  "A bridge of amber light snaps into place over the gap.",
+  "Two massive spotlights beam toward the horizon.",
+  "The sunken gardens glow with a soft turquoise hue.",
+  "A cobblestone path flickers to life beneath your feet.",
+  "The broad highway lights up like a golden ribbon.",
+  "Two parallel streams of light carve through the hills.",
+  "A narrow glowing wire connects the furthest edge.",
+  "The final lanterns in the distance blink open.",
+  "The entire map connects in one brilliant web of light."
+ ],
+ "bossIntro": "Who is making all that noise in my quiet corner?",
+ "taunts": [
+  "Your typing is a bit sloppy, is it not?",
+  "I have seen snails move faster than that.",
+  "Are you trying to type or are you dancing?",
+  "My dimness is far more relaxing than your light.",
+  "You missed a spot. Do it again.",
+  "Still humming along, are we?"
+ ],
+ "bossDefeat": "Fine, you win. I suppose a bit of light is quite cozy.",
+ "outro": "We did it. Now we have a grumpy friend to show us the way."
+}

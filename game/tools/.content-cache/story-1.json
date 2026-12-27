@@ -1,0 +1,23 @@
+{
+ "intro": "Welcome to Lumen. Please try not to step on the spacebar, it is very sensitive.",
+ "lit": [
+  "A single pale yellow streetlamp flickers to life.",
+  "The center square glows with a soft amber hum.",
+  "Small signs appearing as words illuminate the path.",
+  "Dusty sparks rain down to light the side alleys.",
+  "High balconies shine as you reach for new keys.",
+  "A long line of lanterns marches toward the horizon.",
+  "The entire valley bursts into a brilliant white glow."
+ ],
+ "bossIntro": "Who is making all that racket in my quiet corner?",
+ "taunts": [
+  "Your typing is far too bright for me.",
+  "Stop that clicking immediately.",
+  "I was having a perfectly good nap.",
+  "Is that all the light you can make?",
+  "You are just a flicker in the dark.",
+  "My gloom is much stronger than your glow."
+ ],
+ "bossDefeat": "Fine, it is actually quite cozy when things are bright.",
+ "outro": "The Dimmer is now our nightlight. Let us see what lies beyond the first row."
+}

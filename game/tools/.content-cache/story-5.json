@@ -1,0 +1,24 @@
+{
+ "intro": "Watch your step, the keys are a bit slippery today. We need to keep the rhythm or we will be splashing in puddles.",
+ "lit": [
+  "The Space bar glows like a soft neon puddle.",
+  "A sudden flash lights up the Enter key.",
+  "The Shift keys pulse with a steady gold beat.",
+  "A breeze of light sweeps across the home row.",
+  "The entire bottom row shimmers like a long bridge.",
+  "A single white light pierces the center of the map.",
+  "The function keys ignite in a whirling circle.",
+  "The whole keyboard beams with a warm, golden sun."
+ ],
+ "bossIntro": "Who is making all that racket in my rainy neighborhood?",
+ "taunts": [
+  "You are off beat!",
+  "Try to keep up, slowpoke.",
+  "Is that a rhythm or a stumble?",
+  "My clouds are heavier than your keys.",
+  "You missed a beat!",
+  "Stop splashing and start typing."
+ ],
+ "bossDefeat": "Fine, I suppose a little light is better than a drizzle.",
+ "outro": "The sky is clear and our keys are dry. Let us head to the final world."
+}

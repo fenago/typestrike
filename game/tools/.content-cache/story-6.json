@@ -1,0 +1,24 @@
+{
+ "intro": "Welcome to the Great Open. It is a bit dusty, but it has a lot of room for ideas.",
+ "lit": [
+  "A row of numbered fences glows gold.",
+  "The street signs sparkle with precise digits.",
+  "Mailboxes light up like tiny neon cubes.",
+  "The forge sparks with binary rhythms.",
+  "A giant stone balance beam shines silver.",
+  "Clock towers tick in luminous pulses.",
+  "The forest ferns glow with catalog labels.",
+  "The entire horizon turns a bright, warm white."
+ ],
+ "bossIntro": "Stop adding things to my void; I was having a nap.",
+ "taunts": [
+  "Your typing is far too loud.",
+  "Is that a typo or a choice?",
+  "I am an empty page, and you are a smudge.",
+  "Stop trying to organize me.",
+  "Too many numbers, not enough naps.",
+  "You are just filling space now."
+ ],
+ "bossDefeat": "Fine, your words are actually quite cozy.",
+ "outro": "The Blank Page is now our favorite book. We have a lot of stories to write together."
+}
