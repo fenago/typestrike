@@ -19,6 +19,8 @@ npm run build    # output in game/dist
 ## How it works
 
 - **Six worlds**, from F and J to punctuation, numbers and code. Lessons play as a path run, falling words, rhythm, a ghost race or a boss.
+- **Players**: each person on a shared computer has a name and separate progress, with a "For grown-ups" table comparing everyone. Names stay in the browser.
+- **Hands and eyes**: holding F and J opens every round, and short reminders during play bring fingers home and eyes up.
 - **Speed that follows the player.** Each round aims at a words-per-minute target set from recent rounds. It rises after good rounds and eases off when accuracy drops. Players can pick a steady, brisk or blaze pace for more or less XP.
 - **Practice where it is needed.** Every key pair is timed. Weak pairs come back in later words, and pairs dim when they have not been practised.
 - **Rewards.** XP, streaks with freezes, quests, badges, chests with shown odds, creatures and lantern skins. Nothing is sold. League rivals are simulated and labelled as such; challenge links race real people.

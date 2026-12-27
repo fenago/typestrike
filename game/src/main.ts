@@ -2,25 +2,33 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/atkinson-hyperlegible-mono/400.css';
 import '@fontsource/atkinson-hyperlegible-mono/700.css';
 import './ui/app.css';
-import { app, look, paint, save, saveNow, words } from './app.ts';
+import { app, choose, look, paint, save, saveNow, seated, words } from './app.ts';
 import { companion } from './ai/companion.ts';
 import { aim, place, unpackChallenge, wake, type Plan } from './core/game.ts';
 import { LESSONS, WORLDS, lessonIndex } from './core/curriculum.ts';
+import { players } from './core/players.ts';
 import { loadSave } from './core/store.ts';
 import { pickWords } from './core/text.ts';
 import { pipSvg } from './scene/art.ts';
 import { $, actions, esc, toast } from './ui/dom.ts';
 import { introduce, stagePlay } from './ui/play.ts';
+import { askName, logo, nameField, takeName, whoScreen } from './ui/players.ts';
 import { bar, gemmaDialog, go } from './ui/screens.ts';
 
 async function boot() {
-  app.s = await loadSave(Date.now()).catch(() => { toast('This browser is not letting the game save. Progress will last until you close the tab.'); return app.s; });
+  const all = await players().catch(() => []), who = all.find((p) => p.id === seated()) ?? (all.length === 1 ? all[0] : undefined);
+  if (who) choose(who); else if (all.length) { paint(); await whoScreen(); return; }
+  app.s = await loadSave(Date.now()).catch(() => { toast('This browser is not letting the game save. Progress will last until you close the tab.'); return app.s; }); app.loaded = true;
   app.sound.setVolumes(app.s.settings.sound, app.s.settings.music); paint();
   await Promise.all([document.fonts.load('700 20px "Atkinson Hyperlegible Mono"'), app.stage.init($('#stage'))]); app.stage.hide();
   addEventListener('pointerdown', () => app.sound.wake(), { once: true }); addEventListener('pagehide', () => void saveNow());
   let was = companion.status.state; companion.onChange(() => { if (!$('#bar').hidden) bar(); const now = companion.status.state; if (now === 'ready' && was !== 'ready') toast('Gemma is awake. Pip can talk now.'); was = now; });
   const race = raceFromLink(); if (race) { introduce(race); return; }
   if (!app.s.started) { welcome(); return; }
+  if (!app.player) { askName(() => void enter()); return; }
+  await enter();
+}
+async function enter() {
   const notes = wake(app.s, Date.now()); save(); go('map'); notes.forEach((n) => toast(n));
   // A model that is already on this computer wakes by itself. A download never starts without asking.
   if (companion.supported && (await companion.downloaded()).includes(app.s.settings.model)) void companion.load(app.s.settings.model);
@@ -32,10 +40,11 @@ function raceFromLink(): Plan | null {
 
 function welcome() {
   const el = $('#screen'); $('#bar').hidden = true;
-  el.innerHTML = `<section class="hello"><div class="who">${pipSvg('happy', look().pip, 240)}</div><div><h1>The keyboard is a country, and its lights went out.</h1><p>I'm Pip. Every key is a city, every pair of keys is a road. Type well and they light up. Forget them and they dim.</p>
-    <p>How do you type today?</p><div class="choices"><button data-do="new"><b>I look at the keys</b><span>Start with F and J</span></button><button data-do="some"><b>I can type a bit</b><span>One short round finds your place</span></button></div><p class="quiet">Free, no account. Everything is saved on this computer. You need a real keyboard.</p></div></section>`;
-  const begin = () => { app.s.started = true; app.s.streak.freezes = 1; save(); goal(); };
-  actions(el, { new: begin, some: async () => { app.sound.wake(); const base = LESSONS[0]; const plan: Plan = { kind: 'place', lesson: { ...base, id: 'x-place', mode: 'rhythm', tip: '' }, title: 'Finding your place', text: pickWords(words, 'abcdefghijklmnopqrstuvwxyz', [], 60, 0, Math.random).join(' '), target: 30, chance: 0.5, lane: 'brisk', seconds: 30 };
+  el.innerHTML = `<section class="hello"><div class="who">${pipSvg('happy', look().pip, 240)}</div><div><h1>The keyboard is a country, and its lights went out.</h1><p>${app.player ? `Hi, ${esc(app.player.name)}. ` : ''}I'm Pip. Every key is a city, every pair of keys is a road. Type well and they light up. Forget them and they dim.</p>
+    ${app.player ? '' : nameField('What is your name?')}<p>How do you type today?</p><div class="choices"><button data-do="new"><b>I look at the keys</b><span>Start with F and J</span></button><button data-do="some"><b>I can type a bit</b><span>One short round finds your place</span></button></div><p class="quiet">Free, no account. Everything is saved on this computer. You need a real keyboard.</p>${logo}</div></section>`;
+  const named = async () => { if (app.player) return true; const p = await takeName(); if (p) choose(p); return !!p; };
+  const begin = async () => { if (!await named()) return; app.s.started = true; app.s.streak.freezes = 1; save(); goal(); };
+  actions(el, { new: begin, some: async () => { app.sound.wake(); if (!await named()) return; const base = LESSONS[0]; const plan: Plan = { kind: 'place', lesson: { ...base, id: 'x-place', mode: 'rhythm', tip: '' }, title: 'Finding your place', text: pickWords(words, 'abcdefghijklmnopqrstuvwxyz', [], 60, 0, Math.random).join(' '), target: 30, chance: 0.5, lane: 'brisk', seconds: 30 };
     const f = await stagePlay(plan); if (f.quit) { welcome(); return; } place(app.s, f.result); app.s.started = true; save(); goal(Math.round(f.result.wpm)); } });
 }
 function goal(wpm?: number) {

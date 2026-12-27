@@ -3,13 +3,14 @@ import { awardBadges, currentWorld, nextLesson, openIndex, planRepair } from '..
 import { BADGES, CHEST_ODDS, TIERS, levelOf, openChest, questText, standings } from '../core/rewards.ts';
 import { MASTERED, light, topSlip, weakRoads } from '../core/skill.ts';
 import { allRounds } from '../core/store.ts';
-import { app, pack, paint, save, words, startOver } from '../app.ts';
+import { app, forgetPlayer, pack, paint, save, startOver, words } from '../app.ts';
 import { MODELS, companion } from '../ai/companion.ts';
 import { SKINS, bossSvg, creatureSvg, pipSvg } from '../scene/art.ts';
 import { wpmChart } from './chart.ts';
 import { $, actions, esc, icons, toast } from './dom.ts';
 import { KeyMap } from './map.ts';
 import { introduce, leave, starsHtml, startLesson } from './play.ts';
+import { logo, whoScreen } from './players.ts';
 import { workshop } from './workshop.ts';
 
 let map: KeyMap | null = null;
@@ -21,15 +22,15 @@ export function go(view: string) {
 export function bar() {
   const { s } = app, b = $('#bar'), st = companion.status; b.hidden = false; const pct = st.state === 'loading' ? Math.round((st.loaded / st.total) * 100) : 0;
   b.innerHTML = `<button class="brand" data-do="go" data-arg="map">${pipSvg(companion.ready ? 'happy' : 'calm', SKINS[s.skin]?.pip, 38)}<span>TypeStrike</span></button><nav aria-label="Main">${VIEWS.map(([id, n]) => `<button data-do="go" data-arg="${id}" ${app.view === id ? 'aria-current="page"' : ''}>${n}${id === 'burrow' && s.chest ? `<sup>${s.chest}</sup>` : ''}</button>`).join('')}</nav>
-    <div class="purse"><span title="Day streak" class="${s.streak.count ? 'lit' : ''}">${icons.flame}${s.streak.count}</span><span title="Embers">${icons.ember}${s.embers}</span><button class="pipstate" data-do="gemma">${st.state === 'ready' ? 'Gemma awake' : st.state === 'loading' ? (st.preparing ? 'Waking Gemma' : `Gemma ${pct}%`) : 'Wake Gemma'}</button><button data-do="settings" aria-label="Settings">${icons.gear}</button></div>`;
-  actions(b, { go: (v) => go(v), settings, gemma: gemmaDialog });
+    <div class="purse"><button class="pipstate seat" data-do="who" title="Switch player">${esc(app.player?.name ?? 'Player')}</button><span title="Day streak" class="${s.streak.count ? 'lit' : ''}">${icons.flame}${s.streak.count}</span><span title="Embers">${icons.ember}${s.embers}</span><button class="pipstate" data-do="gemma">${st.state === 'ready' ? 'Gemma awake' : st.state === 'loading' ? (st.preparing ? 'Waking Gemma' : `Gemma ${pct}%`) : 'Wake Gemma'}</button><button data-do="settings" aria-label="Settings">${icons.gear}</button></div>`;
+  actions(b, { go: (v) => go(v), who: () => { leave(); map?.stop(); map = null; app.view = 'who'; void whoScreen(() => go('map')); }, settings, gemma: gemmaDialog });
 }
 
 function home() {
   const { s } = app, el = $('#screen'), next = nextLesson(s), w = WORLDS[app.world - 1], open = openIndex(s); paint(app.world);
   const pts = w.lessons.map((_, i) => { const n = w.lessons.length, x = 6 + (i / (n - 1)) * 88; return { x, y: 14 + Math.sin((i / (n - 1)) * Math.PI) * 26 + (i % 2) * 6 }; });
   el.innerHTML = `<section class="home"><div class="land"><canvas id="keys" role="img" aria-label="Map of the keyboard. Brighter keys are the ones you type well."></canvas>
-      <div class="title"><h1>${esc(w.name)}</h1><p>${esc(w.skill)}</p></div><p class="mind">${esc(w.mindset)}</p>
+      <div class="title"><h1>${esc(w.name)}</h1><p>${esc(w.skill)}</p><p class="mind">${esc(w.mindset)}</p></div>${logo}
       <div class="worlds" role="group" aria-label="Worlds">${WORLDS.map((x) => { const locked = lessonIndex(x.lessons[0].id) > open; return `<button data-do="world" data-arg="${x.id}" ${x.id === app.world ? 'aria-current="true"' : ''} class="${locked ? 'locked' : ''}">${locked ? icons.lock : ''}${esc(x.name)}</button>`; }).join('')}</div></div>
     <div class="string" aria-label="Lessons"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 ${pts.map((p) => `L${p.x} ${p.y}`).join(' ')} L100 8" vector-effect="non-scaling-stroke"/></svg>
       ${w.lessons.map((l, i) => { const n = s.done[l.id] ?? 0, k = lessonIndex(l.id), locked = k > open, now = l.id === next.id; return `<button class="lantern ${n ? 'done' : ''} ${now ? 'now' : ''} ${l.mode}" style="left:${pts[i].x}%;top:${pts[i].y}%" data-do="lesson" data-arg="${l.id}" ${locked ? 'disabled' : ''}><span class="bulb">${l.mode === 'boss' ? bossSvg(w.id, n > 0, 62) : `<b>${l.adds && l.adds.length <= 3 ? esc(l.adds.toUpperCase()) : i + 1}</b>`}</span><span class="name">${esc(l.title)}</span>${n ? starsHtml(n) : ''}</button>`; }).join('')}</div>
@@ -93,10 +94,10 @@ function settings() {
   const t = app.s.settings, s = app.s;
   const d = modal(`<h2>Settings</h2><label class="set">Sound<input type="range" id="fx" min="0" max="1" step="0.05" value="${t.sound}"/></label><label class="set">Music<input type="range" id="mu" min="0" max="1" step="0.05" value="${t.music}"/></label>
     <label class="set">Rounds a day<select id="goal">${[1, 2, 3, 5, 8].map((n) => `<option ${s.goal === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-    <label class="set">Keyboard and finger guide<input type="checkbox" id="hands" ${t.hands ? 'checked' : ''}/></label><label class="set">Calm mode: less motion, text stays still<input type="checkbox" id="calm" ${t.calm ? 'checked' : ''}/></label><label class="set">Pip reads coaching aloud<input type="checkbox" id="voice" ${t.voice ? 'checked' : ''}/></label>
-    <p class="row"><button class="ghostbtn" data-do="gemma">Gemma model</button><button class="ghostbtn" data-do="wipe">Erase my progress</button></p><p class="quiet">Progress is stored only in this browser. Clearing site data removes it.</p>`,
-    { gemma: gemmaDialog, wipe: (_a, b) => { if (b.dataset.sure) void startOver(); else { b.dataset.sure = '1'; b.textContent = 'Tap again to erase everything'; } } });
-  d.onchange = () => { t.sound = Number($<HTMLInputElement>('#fx').value); t.music = Number($<HTMLInputElement>('#mu').value); s.goal = Number($<HTMLSelectElement>('#goal').value); t.hands = $<HTMLInputElement>('#hands').checked; t.calm = $<HTMLInputElement>('#calm').checked; t.voice = $<HTMLInputElement>('#voice').checked; app.sound.setVolumes(t.sound, t.music); paint(); save(); };
+    <label class="set">Keyboard and finger guide<input type="checkbox" id="hands" ${t.hands ? 'checked' : ''}/></label><label class="set">Hands check: hold F and J before each round<input type="checkbox" id="home" ${t.home ? 'checked' : ''}/></label><label class="set">Calm mode: less motion, text stays still<input type="checkbox" id="calm" ${t.calm ? 'checked' : ''}/></label><label class="set">Pip reads coaching aloud<input type="checkbox" id="voice" ${t.voice ? 'checked' : ''}/></label>
+    <p class="row"><button class="ghostbtn" data-do="gemma">Gemma model</button><button class="ghostbtn" data-do="wipe">Erase my progress</button>${app.player ? `<button class="ghostbtn" data-do="forget">Remove ${esc(app.player.name)}</button>` : ''}</p><p class="quiet">Progress is stored only in this browser. Clearing site data removes it.</p>`,
+    { gemma: gemmaDialog, wipe: (_a, b) => { if (b.dataset.sure) void startOver(); else { b.dataset.sure = '1'; b.textContent = 'Tap again to erase everything'; } }, forget: (_a, b) => { if (b.dataset.sure) void forgetPlayer(); else { b.dataset.sure = '1'; b.textContent = 'Tap again to remove this player and all their progress'; } } });
+  d.onchange = () => { t.sound = Number($<HTMLInputElement>('#fx').value); t.music = Number($<HTMLInputElement>('#mu').value); s.goal = Number($<HTMLSelectElement>('#goal').value); t.hands = $<HTMLInputElement>('#hands').checked; t.home = $<HTMLInputElement>('#home').checked; t.calm = $<HTMLInputElement>('#calm').checked; t.voice = $<HTMLInputElement>('#voice').checked; app.sound.setVolumes(t.sound, t.music); paint(); save(); };
   d.addEventListener('close', () => { d.onchange = null; if (app.view === 'map') go('map'); }, { once: true });
 }
 export const lessonCount = LESSONS.length;

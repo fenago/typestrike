@@ -3,6 +3,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const send = (type: string, key: string, code: string) => document.body.dispatchEvent(new KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }));
 const hit = (k: string) => send('keydown', k, k);
 async function typist(wpm: number, missEvery = 0, stopAt = Infinity) {
+  if (document.querySelector('#home:not([hidden])')) { hit('f'); hit('j'); send('keyup', 'f', 'f'); send('keyup', 'j', 'j'); }
   let n = 0, due = performance.now(); const t0 = due;
   for (;;) {
     const on = document.querySelector('.glide .on'); if (!on || n >= stopAt || !document.querySelector('.play')) break;
