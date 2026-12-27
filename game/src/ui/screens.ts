@@ -2,8 +2,8 @@ import { FINGER_NAMES, KEYS, LESSONS, WORLDS, lessonIndex } from '../core/curric
 import { awardBadges, currentWorld, nextLesson, openIndex, planRepair } from '../core/game.ts';
 import { BADGES, CHEST_ODDS, TIERS, levelOf, openChest, questText, standings } from '../core/rewards.ts';
 import { MASTERED, light, topSlip, weakRoads } from '../core/skill.ts';
-import { allRounds, wipe } from '../core/store.ts';
-import { app, pack, paint, save, words } from '../app.ts';
+import { allRounds } from '../core/store.ts';
+import { app, pack, paint, save, words, startOver } from '../app.ts';
 import { MODELS, companion } from '../ai/companion.ts';
 import { SKINS, bossSvg, creatureSvg, pipSvg } from '../scene/art.ts';
 import { wpmChart } from './chart.ts';
@@ -95,7 +95,7 @@ function settings() {
     <label class="set">Rounds a day<select id="goal">${[1, 2, 3, 5, 8].map((n) => `<option ${s.goal === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="set">Keyboard and finger guide<input type="checkbox" id="hands" ${t.hands ? 'checked' : ''}/></label><label class="set">Calm mode: less motion, text stays still<input type="checkbox" id="calm" ${t.calm ? 'checked' : ''}/></label><label class="set">Pip reads coaching aloud<input type="checkbox" id="voice" ${t.voice ? 'checked' : ''}/></label>
     <p class="row"><button class="ghostbtn" data-do="gemma">Gemma model</button><button class="ghostbtn" data-do="wipe">Erase my progress</button></p><p class="quiet">Progress is stored only in this browser. Clearing site data removes it.</p>`,
-    { gemma: gemmaDialog, wipe: (_a, b) => { if (b.dataset.sure) void wipe().then(() => location.reload()); else { b.dataset.sure = '1'; b.textContent = 'Tap again to erase everything'; } } });
+    { gemma: gemmaDialog, wipe: (_a, b) => { if (b.dataset.sure) void startOver(); else { b.dataset.sure = '1'; b.textContent = 'Tap again to erase everything'; } } });
   d.onchange = () => { t.sound = Number($<HTMLInputElement>('#fx').value); t.music = Number($<HTMLInputElement>('#mu').value); s.goal = Number($<HTMLSelectElement>('#goal').value); t.hands = $<HTMLInputElement>('#hands').checked; t.calm = $<HTMLInputElement>('#calm').checked; t.voice = $<HTMLInputElement>('#voice').checked; app.sound.setVolumes(t.sound, t.music); paint(); save(); };
   d.addEventListener('close', () => { d.onchange = null; if (app.view === 'map') go('map'); }, { once: true });
 }

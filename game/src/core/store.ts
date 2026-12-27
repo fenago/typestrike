@@ -54,11 +54,14 @@ export const loadSave = async (now: number): Promise<Save> => {
   const s = await (await open()).get('save', 'me'); const f = newSave(now);
   return s ? { ...f, ...s, settings: { ...f.settings, ...s.settings }, totals: { ...f.totals, ...s.totals } } : f;
 };
-export const putSave = async (s: Save) => { await (await open()).put('save', s, 'me'); };
-export const logRound = async (r: RoundLog) => { await (await open()).put('rounds', r); };
+// Once an erase starts, nothing may write again: the page also saves as it closes, which would bring the old progress back.
+let erased = false;
+export const freeze = () => { erased = true; };
+export const putSave = async (s: Save) => { if (erased) return; await (await open()).put('save', s, 'me'); };
+export const logRound = async (r: RoundLog) => { if (erased) return; await (await open()).put('rounds', r); };
 export const allRounds = async () => (await open()).getAll('rounds');
 export const getGhost = async (id: string) => (await open()).get('ghosts', id);
 export const putGhost = async (id: string, g: { times: number[]; text: string; wpm: number }) => { await (await open()).put('ghosts', g, id); };
 export const addCustom = async (c: Custom) => (await open()).add('custom', c);
 export const allCustom = async () => (await (await open()).getAll('custom')).reverse();
-export const wipe = async () => { const d = await open(); await Promise.all((['save', 'rounds', 'ghosts', 'custom'] as const).map((s) => d.clear(s))); };
+export const wipe = async () => { freeze(); const d = await open(); await Promise.all((['save', 'rounds', 'ghosts', 'custom'] as const).map((s) => d.clear(s))); };

@@ -2,7 +2,7 @@
 import packJson from './content/pack.json';
 import wordsJson from './content/words.json';
 import { currentWorld, type Coach } from './core/game.ts';
-import { newSave, putSave, type Save } from './core/store.ts';
+import { freeze, newSave, putSave, wipe, type Save } from './core/store.ts';
 import type { Pack } from './core/text.ts';
 import { Sound } from './scene/audio.ts';
 import { Stage } from './scene/stage.ts';
@@ -14,6 +14,10 @@ export const app = { s: newSave(Date.now()) as Save, sound: new Sound(), stage: 
 let timer = 0;
 export const save = () => { clearTimeout(timer); timer = window.setTimeout(() => void putSave(app.s), 150); };
 export const saveNow = () => { clearTimeout(timer); return putSave(app.s); };
+// Other open tabs hold the old progress too, so they stop saving before the erase and reload after it.
+const tabs = new BroadcastChannel('typestrike-2');
+tabs.onmessage = (e) => { freeze(); if (e.data === 'erased') location.reload(); };
+export const startOver = async () => { tabs.postMessage('erasing'); await wipe(); tabs.postMessage('erased'); location.reload(); };
 export const look = () => SKINS[app.s.skin] ?? SKINS.dusk;
 export function paint(world = currentWorld(app.s)) {
   const p = PALETTES[world], st = document.documentElement.style, lamp = look().lamp ?? p.lamp;
